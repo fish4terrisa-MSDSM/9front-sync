@@ -12,4 +12,4 @@ jobs:
         run: |
           git clone --mirror git://git.9front.org/plan9front/9front repo.git
           cd repo.git
-          git push --mirror https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/fish4terrisa-MSDSM/9front.git
+          git push --mirror https://x-access-token:${{ secrets.MIRROR_9FRONT_TOKEN }}@github.com/fish4terrisa-MSDSM/9front.git
