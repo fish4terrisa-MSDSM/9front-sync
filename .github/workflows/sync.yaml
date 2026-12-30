@@ -1,0 +1,15 @@
+name: Sync 9front
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror from 9front
+        run: |
+          git clone --mirror git://git.9front.org/plan9front/9front repo.git
+          cd repo.git
+          git push --mirror https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/fish4terrisa-MSDSM/9front.git
